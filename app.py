@@ -24,7 +24,7 @@ responses = {
 def home():
     return """
     <h1>Aminadi Bot </h1>
-    <p>Entrez un aliment :</p>
+    <p>"Bonjour je suis Aminadi Bot, ton assistant nutritionnel. Donne-moi un aliment je te donne ses caractéristiques!" :</p>
     <input id="msg" type="text">
     <button onclick="send()">Envoyer</button>
     <p id="response"></p>
