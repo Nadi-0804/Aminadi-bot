@@ -24,7 +24,7 @@ responses = {
 def home():
     return """
     <h1>Aminadi Bot </h1>
-    <p>Entrez un aliment :</p>
+    <p>"Bonjour je suis Aminadi Bot, ton assistant nutritionnel. Donne-moi un aliment je te donne ses caractéristiques!" :</p>
     <input id="msg" type="text">
     <button onclick="send()">Envoyer</button>
     <p id="response"></p>
@@ -77,7 +77,5 @@ Glucides: {row['carbs_g']} g
         "response": responses.get(pred, "Je ne comprends pas")
     })
 
-# import os
-
-# if __name__ == "__main__":
-#     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
+if __name__ == "__main__":
+    app.run(debug=True) 
