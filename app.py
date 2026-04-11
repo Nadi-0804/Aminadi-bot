@@ -1,3 +1,29 @@
+@app.route("/")
+def home():
+    return """
+    <h1>Aminadi Bot 🤖</h1>
+    <p>Entrez un aliment :</p>
+    <input id="msg" type="text">
+    <button onclick="send()">Envoyer</button>
+    <p id="response"></p>
+
+    <script>
+    function send() {
+        let message = document.getElementById("msg").value;
+
+        fetch("/chat", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({message: message})
+        })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("response").innerText = data.response;
+        });
+    }
+    </script>
+    """
+
 from flask import Flask, request, jsonify
 import pickle
 import pandas as pd
