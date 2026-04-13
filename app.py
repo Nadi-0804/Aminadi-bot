@@ -12,7 +12,18 @@ vectorizer = pickle.load(open("vectorizer.pkl", "rb"))
 
 # Charger dataset nutrition
 df_food = pd.read_csv("healthy_foods.csv")
-df_food["food_name"] = df_food["food_name"].str.lower()
+user_input = request.json["message"].lower()
+
+words = user_input.split()
+
+result = pd.DataFrame()
+
+for word in words:
+    temp = df_food[df_food["food_name"].str.contains(word)]
+    if not temp.empty:
+        result = temp
+        break
+
 
 # Réponses chatbot
 responses = {
