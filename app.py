@@ -58,17 +58,20 @@ def test():
 def chat():
     user_input = request.json["message"].lower()
 
-    #  Gérer les phrases
-    words = user_input.split()
+    #  Nettoyage de la phrase
+    stop_words = ["que", "penses", "tu", "de", "le", "la", "les", "un", "une", "des", "l"]
+    words = [word for word in user_input.split() if word not in stop_words]
+
     result = pd.DataFrame()
 
+    #  Recherche intelligente
     for word in words:
         temp = df_food[df_food["food_name"].str.contains(word)]
         if not temp.empty:
             result = temp
             break
 
-    #  Si aliment trouvé
+    # Si trouvé
     if not result.empty:
         row = result.iloc[0]
         return jsonify({
@@ -81,7 +84,7 @@ Glucides: {row['carbs_g']} g
 """
         })
 
-    #  Sinon ML
+    # Sinon ML
     vect = vectorizer.transform([user_input])
     pred = model.predict(vect)[0]
 
