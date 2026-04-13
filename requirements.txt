@@ -2,3 +2,9 @@ flask
 pandas
 scikit-learn
 gunicorn
+
+#Ce fichier contient les bibliothèques nécessaires pour exécuter le projet. Et surtout :
+#Gunicorn est utilisé pour exécuter l’application en production sur le serveur.
+#Le fichier app.py permet de connecter le modèle de machine learning à une application web.
+#L’utilisateur peut envoyer un message via une interface simple.
+#L’API traite la requête, utilise soit le dataset soit le modèle, puis retourne une réponse en temps réel.

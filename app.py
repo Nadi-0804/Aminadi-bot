@@ -1,8 +1,10 @@
+## On importe les outils nécessaires :Flask → créer l’API,pickle → charger le modèle,pandas → gérer les données
 from flask import Flask, request, jsonify
 import pickle
 import pandas as pd
-
+# CRÉATION DE L’APPLICATION
 app = Flask(__name__)
+
 
 # Charger modèle
 model = pickle.load(open("model.pkl", "rb"))
@@ -45,7 +47,6 @@ def home():
     }
     </script>
     """
-
 #  ROUTE TEST (optionnel)
 @app.route("/test")
 def test():
@@ -79,3 +80,17 @@ Glucides: {row['carbs_g']} g
 
 if __name__ == "__main__":
     app.run(debug=True) 
+
+#@app.route("/")
+#def home():
+#Cette route affiche une page web simple pour interagir avec le chatbot. HTML + JavaScript
+#On a intégré du HTML et du JavaScript directement dans Flask pour créer une interface utilisateur simple.
+# L’utilisateur peut :
+#écrire un message
+#cliquer sur “Envoyer”
+#voir la réponse instantanément
+# Le fetch
+#fetch("/chat", {
+##Le JavaScript envoie le message à l’API sans recharger la page.
+#Ce fichier permet de transformer notre modèle en application web accessible en ligne.
+#Il sert d’intermédiaire entre l’utilisateur et le modèle de machine learning.
