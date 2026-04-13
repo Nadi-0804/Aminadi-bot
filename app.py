@@ -1,10 +1,10 @@
-## On importe les outils nécessaires :Flask → créer l’API,pickle → charger le modèle,pandas → gérer les données
 from flask import Flask, request, jsonify
 import pickle
 import pandas as pd
+import os
+
 # CRÉATION DE L’APPLICATION
 app = Flask(__name__)
-
 
 # Charger modèle
 model = pickle.load(open("model.pkl", "rb"))
@@ -12,18 +12,7 @@ vectorizer = pickle.load(open("vectorizer.pkl", "rb"))
 
 # Charger dataset nutrition
 df_food = pd.read_csv("healthy_foods.csv")
-user_input = request.json["message"].lower()
-
-words = user_input.split()
-
-result = pd.DataFrame()
-
-for word in words:
-    temp = df_food[df_food["food_name"].str.contains(word)]
-    if not temp.empty:
-        result = temp
-        break
-
+df_food["food_name"] = df_food["food_name"].str.lower()
 
 # Réponses chatbot
 responses = {
@@ -32,12 +21,12 @@ responses = {
     "help": "Essaie un aliment comme avocado"
 }
 
-#  PAGE WEB (INTERFACE)
+# PAGE WEB (INTERFACE)
 @app.route("/")
 def home():
     return """
     <h1>Aminadi Bot </h1>
-    <p>"Bonjour je suis Aminadi Bot, ton assistant nutritionnel. Donne-moi un aliment je te donne ses caractéristiques!" :</p>
+    <p>Bonjour je suis Aminadi Bot, ton assistant nutritionnel. Donne-moi un aliment :</p>
     <input id="msg" type="text">
     <button onclick="send()">Envoyer</button>
     <p id="response"></p>
@@ -58,18 +47,28 @@ def home():
     }
     </script>
     """
-#  ROUTE TEST (optionnel)
+
+# ROUTE TEST
 @app.route("/test")
 def test():
-    return "API fonctionne "
+    return "API fonctionne"
 
-#  ROUTE CHAT
+# ROUTE CHAT ( CORRIGÉE)
 @app.route("/chat", methods=["POST"])
 def chat():
     user_input = request.json["message"].lower()
 
-    result = df_food[df_food["food_name"].str.contains(user_input)]
+    #  Gérer les phrases
+    words = user_input.split()
+    result = pd.DataFrame()
 
+    for word in words:
+        temp = df_food[df_food["food_name"].str.contains(word)]
+        if not temp.empty:
+            result = temp
+            break
+
+    #  Si aliment trouvé
     if not result.empty:
         row = result.iloc[0]
         return jsonify({
@@ -82,6 +81,7 @@ Glucides: {row['carbs_g']} g
 """
         })
 
+    #  Sinon ML
     vect = vectorizer.transform([user_input])
     pred = model.predict(vect)[0]
 
@@ -89,8 +89,9 @@ Glucides: {row['carbs_g']} g
         "response": responses.get(pred, "Je ne comprends pas")
     })
 
+# IMPORTANT POUR RENDER
 if __name__ == "__main__":
-    app.run(debug=True) 
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
 
 #@app.route("/")
 #def home():
